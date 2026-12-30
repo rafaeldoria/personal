@@ -31,7 +31,22 @@ export default async function ProjectsPage() {
                 {project.name}
               </h2>
               <p className="mt-2 text-sm text-brand-soft">{t(project.tagline)}</p>
-              <p className="mt-5 leading-relaxed text-muted">{t(project.description)}</p>
+              {project.decisions.map(({ text, source }) => (
+                <div key={text.en} className="mt-5 leading-relaxed text-muted">
+                  <p>{t(text)}</p>
+                  {source && (
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-block text-sm text-ink underline decoration-brand-soft/50 underline-offset-4 hover:decoration-brand-soft"
+                    >
+                      {t(source.label)}
+                      <span className="sr-only"> {t(ui.opensInNewTab)}</span>
+                    </a>
+                  )}
+                </div>
+              ))}
               <div className="mt-6">
                 <TagList label={`Stack: ${project.name}`} items={project.stack} />
               </div>
@@ -48,8 +63,10 @@ export default async function ProjectsPage() {
             <div className="space-y-8">
               <section>
                 <h3 className="text-lg font-semibold">{t(ui.architecture)}</h3>
-                <p className="mt-2 mb-5 leading-relaxed text-muted">{t(project.architecture.summary)}</p>
-                <div className="space-y-5">
+                {project.architecture.summary && (
+                  <p className="mt-2 leading-relaxed text-muted">{t(project.architecture.summary)}</p>
+                )}
+                <div className="mt-5 space-y-5">
                   {project.architecture.flows.map((flow) => (
                     <div key={flow.label.en}>
                       {project.architecture.flows.length > 1 && (

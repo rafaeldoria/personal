@@ -10,6 +10,8 @@ export type Role = {
 };
 
 export type Experience = {
+  /** Anchor on /about. */
+  slug: string;
   company: string;
   summary: Translated;
   /** Most recent role first. */
@@ -20,10 +22,11 @@ export type Experience = {
 /** Most recent company first. */
 export const experience: Experience[] = [
   {
+    slug: "maismei",
     company: "MaisMei",
     summary: {
-      en: "Financial management platform for Brazilian microentrepreneurs.",
-      pt: "Plataforma de gestão financeira para microempreendedores brasileiros.",
+      en: "Financial software for Brazilian microentrepreneurs (MEIs). This is the company’s product, separate from my personal Financial Manager.",
+      pt: "Software financeiro para microempreendedores individuais (MEIs). É o produto da empresa, separado do meu projeto pessoal Financial Manager.",
     },
     roles: [
       {
@@ -31,24 +34,20 @@ export const experience: Experience[] = [
         start: "2026-05",
         highlights: [
           {
-            en: "Played a leading role in the architecture and implementation of the financial platform: accounts, cash flow, transfers, recurring entries, audit trails and monthly reporting.",
-            pt: "Tive papel de destaque na arquitetura e na implementação da plataforma financeira: contas, fluxo de caixa, transferências, lançamentos recorrentes, trilhas de auditoria e relatórios mensais.",
+            en: "I played a leading role in designing and building the financial platform: accounts, cash flow, transfers, recurring entries and monthly reports. Balance updates are atomic, changes go to an append-only audit trail, and retrying a recurring job doesn’t post the same entry twice.",
+            pt: "Tive papel de destaque no projeto e na implementação da plataforma financeira: contas, fluxo de caixa, transferências, lançamentos recorrentes e relatórios mensais. O saldo é atualizado de forma atômica, a trilha de auditoria só recebe inclusões e repetir uma recorrência não duplica o lançamento.",
           },
           {
-            en: "Designed atomic balance updates, append-only audits and idempotent recurrence processing, so retries do not post the same entry twice.",
-            pt: "Projetei atualizações atômicas de saldo, auditorias somente de inclusão (append-only) e processamento idempotente de recorrências, para que novas tentativas não gerem o mesmo lançamento duas vezes.",
+            en: "I built integrations with credit and government services, with JWT authentication, Redis caching, request deduplication, timeouts and fallbacks. API contracts stayed compatible with older versions of the mobile app.",
+            pt: "Desenvolvi integrações com serviços de crédito e do governo, com autenticação JWT, cache em Redis, controle de chamadas duplicadas, timeouts e fallbacks. Os contratos de API continuaram compatíveis com versões antigas do aplicativo.",
           },
           {
-            en: "Built integrations with credit and government services using JWT authentication, Redis caching, request deduplication, timeouts and fallbacks.",
-            pt: "Desenvolvi integrações com serviços de crédito e do governo, com autenticação JWT, cache em Redis, controle de chamadas duplicadas, timeouts e fallbacks.",
+            en: "I replaced a per-video database lookup with a single batch query. In a local test with nine videos, that lookup went from nine queries to one.",
+            pt: "Troquei uma consulta por vídeo por uma consulta em lote. Em um teste local com nove vídeos, essa etapa passou de nove consultas para uma.",
           },
           {
-            en: "Designed an AI-assisted development lifecycle in Claude Code, with specialized agents for planning, implementation, testing, review and QA, and human approval gates.",
-            pt: "Projetei um ciclo de desenvolvimento assistido por IA no Claude Code, com agentes especializados em planejamento, implementação, testes, revisão e QA, e etapas de aprovação humana.",
-          },
-          {
-            en: "Removed N+1 queries, batched financial operations and optimized indexes while keeping API contracts compatible with older mobile releases.",
-            pt: "Eliminei consultas N+1, agrupei operações financeiras em lotes e otimizei índices, mantendo os contratos de API compatíveis com versões antigas do aplicativo móvel.",
+            en: "I set up Claude Code agents for planning, implementation, testing and review. They work from shared, reusable context about the domain, and engineers approve the critical decisions.",
+            pt: "Configurei agentes no Claude Code para planejamento, implementação, testes e revisão. Eles partem de um contexto do domínio compartilhado e reutilizável, e os engenheiros aprovam as decisões críticas.",
           },
         ],
       },
@@ -56,6 +55,7 @@ export const experience: Experience[] = [
     technologies: ["PHP", "Yii2", "Redis", { en: "REST APIs", pt: "APIs REST" }, "Vite", "Tailwind CSS", "Claude Code"],
   },
   {
+    slug: "logcomex",
     company: "Logcomex",
     summary: {
       en: "International trade data and integrations.",
@@ -68,24 +68,20 @@ export const experience: Experience[] = [
         end: "2026-04",
         highlights: [
           {
-            en: "Built asynchronous pipelines that processed about 6,000 international trade records per day, with batching, validation and concurrency.",
-            pt: "Desenvolvi pipelines assíncronos que processavam cerca de 6.000 registros de comércio exterior por dia, com lotes, validação e concorrência.",
+            en: "I worked on the validation of CEs (import and export documents) from architecture to production. The project ran several asynchronous processes that together validated about 6,000 documents per day on average.",
+            pt: "Trabalhei na validação de CEs (documentos de importação e exportação), da arquitetura à produção. O projeto tinha vários processos assíncronos que, juntos, validavam em média 6.000 documentos por dia.",
           },
           {
-            en: "Used the transactional outbox pattern with AWS SQS and RabbitMQ to keep database changes and outgoing events consistent across services.",
-            pt: "Usei o padrão transactional outbox com AWS SQS e RabbitMQ para manter as alterações no banco e os eventos publicados consistentes entre os serviços.",
+            en: "I integrated data sources from several countries. Each one had its own formats, contracts and validation rules.",
+            pt: "Integrei fontes de dados de vários países. Cada uma tinha formatos, contratos e regras de validação próprios.",
           },
           {
-            en: "Made failed imports safe to replay through idempotent processing and controlled retries.",
-            pt: "Tornei seguro o reprocessamento de importações com falha, com processamento idempotente e novas tentativas controladas.",
+            en: "I used the transactional outbox pattern: the intent to publish an event is saved in PostgreSQL together with the data change, and the event then goes out through AWS SQS and RabbitMQ. Because processing is idempotent, a failed import can run again without duplicating records.",
+            pt: "Usei o padrão Transactional Outbox: a intenção de publicar o evento é gravada no PostgreSQL junto com a mudança nos dados, e o evento sai depois por AWS SQS e RabbitMQ. Como o processamento é idempotente, uma importação que falhou pode ser reprocessada sem duplicar registros.",
           },
           {
-            en: "Added structured logs and metrics to trace failures across services, and tuned PostgreSQL queries that slowed down imports.",
+            en: "I added structured logs and metrics to trace failures across services, and tuned PostgreSQL queries that slowed down imports.",
             pt: "Adicionei logs estruturados e métricas para rastrear falhas entre serviços e otimizei consultas PostgreSQL que deixavam as importações lentas.",
-          },
-          {
-            en: "Integrated data providers from multiple countries, each with its own contracts and validation rules.",
-            pt: "Integrei fornecedores de dados de vários países, cada um com seus próprios contratos e regras de validação.",
           },
         ],
       },
@@ -93,6 +89,7 @@ export const experience: Experience[] = [
     technologies: ["PostgreSQL", "AWS SQS", "AWS SNS", "RabbitMQ", "Transactional Outbox", { en: "Microservices", pt: "Microsserviços" }, "Datadog", "Grafana", "Cursor"],
   },
   {
+    slug: "monetizze",
     company: "Monetizze",
     summary: {
       en: "Sales platform with peaks of 1,000 sales per minute.",
@@ -102,27 +99,19 @@ export const experience: Experience[] = [
       {
         title: { en: "Senior Full Stack Developer", pt: "Desenvolvedor Full Stack Sênior" },
         start: "2020-01",
-        end: "2024-05",
+        end: "2024-04",
         highlights: [
           {
-            en: "Led technical delivery for the core platform team, working with Product and QA on priorities and internal tools.",
-            pt: "Liderei o trabalho técnico da equipe principal da plataforma, com Produto e QA, na definição de prioridades e em ferramentas internas.",
+            en: "I built PHP and Laravel services and REST APIs for the core sales platform, and integrated services such as Zapier, Omie, Facebook Pixel and TikTok.",
+            pt: "Desenvolvi serviços e APIs REST em PHP e Laravel para a plataforma principal de vendas e integrei serviços como Zapier, Omie, Facebook Pixel e TikTok.",
           },
           {
-            en: "Built PHP and Laravel services and REST APIs for the core sales platform.",
-            pt: "Desenvolvi serviços em PHP e Laravel e APIs REST para a plataforma principal de vendas.",
+            en: "I also led technical delivery for the core team. My leadership was technical: priorities and internal tools, worked out with Product and QA.",
+            pt: "Também liderei as entregas técnicas da equipe principal. Minha liderança era técnica: prioridades e ferramentas internas, definidas com Produto e QA.",
           },
           {
-            en: "Integrated third-party services including Zapier, Omie, Facebook Pixel and TikTok.",
-            pt: "Integrei serviços de terceiros, como Zapier, Omie, Facebook Pixel e TikTok.",
-          },
-          {
-            en: "Improved MySQL query performance and Redis caching strategies.",
-            pt: "Melhorei o desempenho de consultas MySQL e as estratégias de cache em Redis.",
-          },
-          {
-            en: "Investigated production incidents with New Relic and Zabbix.",
-            pt: "Investiguei incidentes em produção com New Relic e Zabbix.",
+            en: "I improved MySQL query performance and Redis caching, and investigated production incidents with New Relic and Zabbix.",
+            pt: "Melhorei o desempenho de consultas MySQL e o cache em Redis e investiguei incidentes em produção com New Relic e Zabbix.",
           },
         ],
       },
@@ -130,10 +119,11 @@ export const experience: Experience[] = [
     technologies: ["PHP", "Laravel", "MySQL", "Redis", "Elasticsearch", "AWS SQS", "New Relic", "Grafana", "Zabbix"],
   },
   {
+    slug: "cm-tecnologia",
     company: "CM Tecnologia",
     summary: {
-      en: "Healthcare scheduling systems.",
-      pt: "Sistemas de agendamento para a área da saúde.",
+      en: "Online hospital scheduling, connected to the ERPs each hospital already used.",
+      pt: "Agendamento hospitalar online, conectado aos ERPs que cada hospital já usava.",
     },
     roles: [
       {
@@ -142,12 +132,8 @@ export const experience: Experience[] = [
         end: "2020-01",
         highlights: [
           {
-            en: "Led technical delivery for the core online scheduling system and set priorities with stakeholders.",
-            pt: "Liderei o trabalho técnico do sistema principal de agendamento online e defini prioridades com as áreas envolvidas.",
-          },
-          {
-            en: "Helped resolve critical customer issues and mentored junior developers in Git, Docker and AWS.",
-            pt: "Ajudei a resolver problemas críticos de clientes e orientei desenvolvedores juniores em Git, Docker e AWS.",
+            en: "I led technical delivery for the online scheduling system and set priorities with stakeholders. I also helped resolve critical customer issues and mentored junior developers in Git, Docker and AWS.",
+            pt: "Liderei as entregas técnicas do sistema de agendamento online e defini prioridades com as áreas envolvidas. Também ajudei a resolver problemas críticos de clientes e orientei desenvolvedores juniores em Git, Docker e AWS.",
           },
         ],
       },
@@ -157,12 +143,8 @@ export const experience: Experience[] = [
         end: "2020-01",
         highlights: [
           {
-            en: "Built backend features in PHP and C#, and frontend features in JavaScript.",
-            pt: "Desenvolvi funcionalidades de backend em PHP e C#, e de frontend em JavaScript.",
-          },
-          {
-            en: "Integrated hospital ERPs, including Tasy, MV, SPData and Smart, through REST and SOAP services.",
-            pt: "Integrei ERPs hospitalares, como Tasy, MV, SPData e Smart, por meio de serviços REST e SOAP.",
+            en: "I integrated the scheduling system with hospital ERPs, including Tasy, MV, SPData and Smart, through REST and SOAP services, and built features in PHP, C# and JavaScript.",
+            pt: "Integrei o sistema de agendamento a ERPs hospitalares, como Tasy, MV, SPData e Smart, por serviços REST e SOAP, e desenvolvi funcionalidades em PHP, C# e JavaScript.",
           },
         ],
       },
@@ -170,6 +152,7 @@ export const experience: Experience[] = [
     technologies: ["PHP", "C#", "JavaScript", "MySQL", "PostgreSQL", "Oracle", "REST", "SOAP"],
   },
   {
+    slug: "dialhost-letscloud",
     company: "DialHost / LetsCloud",
     summary: {
       en: "Hosting and cloud services.",
@@ -182,20 +165,12 @@ export const experience: Experience[] = [
         end: "2019-02",
         highlights: [
           {
-            en: "Moved payment workflows from batch processing to real-time APIs and implemented transaction routing between providers.",
-            pt: "Migrei fluxos de pagamento em lote para APIs em tempo real e implementei o roteamento de transações entre provedores.",
+            en: "I moved payment workflows from batch processing to real-time APIs and implemented transaction routing between Adyen, Rede and Bradesco, for card and boleto (bank slip) payments.",
+            pt: "Migrei fluxos de pagamento em lote para APIs em tempo real e implementei o roteamento de transações entre Adyen, Rede e Bradesco, para pagamentos com cartão e boleto.",
           },
           {
-            en: "Integrated Adyen, Rede and Bradesco for card and boleto (bank slip) payments.",
-            pt: "Integrei Adyen, Rede e Bradesco para pagamentos com cartão e boleto.",
-          },
-          {
-            en: "Modernized the internal admin system and automated customer onboarding with hosting services and cPanel.",
-            pt: "Modernizei o sistema administrativo interno e automatizei a ativação de clientes com os serviços de hospedagem e o cPanel.",
-          },
-          {
-            en: "Built web interfaces with Laravel Blade for LetsCloud.",
-            pt: "Desenvolvi interfaces web com Laravel Blade para a LetsCloud.",
+            en: "I automated customer onboarding with cPanel, modernized the internal admin system and built Laravel Blade interfaces for LetsCloud.",
+            pt: "Automatizei a ativação de clientes com o cPanel, modernizei o sistema administrativo interno e desenvolvi interfaces em Laravel Blade para a LetsCloud.",
           },
         ],
       },
@@ -203,6 +178,7 @@ export const experience: Experience[] = [
     technologies: ["PHP", "Laravel", "Blade", { en: "Payment APIs", pt: "APIs de pagamento" }, "cPanel"],
   },
   {
+    slug: "ibs-fgv",
     company: "IBS / FGV",
     summary: {
       en: "Internal business systems and IT operations.",
@@ -215,12 +191,8 @@ export const experience: Experience[] = [
         end: "2017-07",
         highlights: [
           {
-            en: "Developed and maintained internal systems with C#, ASP.NET, SQL Server and MySQL.",
-            pt: "Desenvolvi e mantive sistemas internos com C#, ASP.NET, SQL Server e MySQL.",
-          },
-          {
-            en: "Supported Windows and Linux environments, networks and backup routines.",
-            pt: "Dei suporte a ambientes Windows e Linux, redes e rotinas de backup.",
+            en: "I supported Windows and Linux environments, networks and backups. In the same role, I developed and maintained internal systems in C# and ASP.NET, with SQL Server and MySQL.",
+            pt: "Dei suporte a ambientes Windows e Linux, redes e backups. Na mesma função, desenvolvi e mantive sistemas internos em C# e ASP.NET, com SQL Server e MySQL.",
           },
         ],
       },

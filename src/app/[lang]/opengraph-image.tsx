@@ -31,7 +31,7 @@ export default async function OpenGraphImage({ params }: ImageProps) {
       >
         <div style={{ fontSize: 96 }}>{site.name}</div>
         <div style={{ fontSize: 40, marginTop: 16, color: "#c6a8ff" }}>
-          {`${translate(site.title, locale)}, ${translate(site.specialty, locale)}`}
+          {translate(site.title, locale)}
         </div>
         <div style={{ fontSize: 30, marginTop: 16, color: "#b9adc4" }}>{translate(site.location, locale)}</div>
       </div>

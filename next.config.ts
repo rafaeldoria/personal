@@ -26,12 +26,15 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // English is served without a prefix.
+  // English is served without a prefix. Vercel turns the client navigations to /about into /about.rsc
+  // before the default rewrites run, and /[lang] would take "about" as a language. beforeFiles runs earlier.
   async rewrites() {
-    return [
-      { source: "/", destination: `/${defaultLocale}` },
-      { source: unprefixed, destination: `/${defaultLocale}/:path` },
-    ];
+    return {
+      beforeFiles: [
+        { source: "/", destination: `/${defaultLocale}` },
+        { source: unprefixed, destination: `/${defaultLocale}/:path` },
+      ],
+    };
   },
 
   // Safari keeps cookies written by JavaScript for 7 days. Sending the cookie from the server keeps it for a year.

@@ -2,15 +2,20 @@ import type { Text, Translated } from "@/i18n/config";
 
 export type ProjectLink = { label: Text; href: string };
 
+/** A technical decision, with the public document that records it when there is one. */
+export type ProjectDecision = { text: Translated; source?: { label: Translated; href: string } };
+
 export type Project = {
   /** Anchor on /projects today; URL segment of a future /projects/[slug] page. */
   slug: string;
   name: string;
+  /** What the project is, in one sentence. */
   tagline: Translated;
-  description: Translated;
+  decisions: ProjectDecision[];
   stack: string[];
   architecture: {
-    summary: Translated;
+    /** Leave it out when the decisions already explain the architecture. */
+    summary?: Translated;
     /** Request paths. Each one lists its steps in order. */
     flows: { label: Translated; steps: { name: Text; detail: Text }[] }[];
   };
@@ -23,11 +28,32 @@ export const projects: Project[] = [
   {
     slug: "financial-manager",
     name: "Financial Manager",
-    tagline: { en: "Personal finance app, in production", pt: "App de finanças pessoais, em produção" },
-    description: {
-      en: "Tracks accounts, income and expenses, and forecasts the balance for a selected period. It covers transfers, credit cards, recurring entries and installments.",
-      pt: "Controla contas, receitas e despesas e projeta o saldo para um período escolhido. Inclui transferências, cartões de crédito, lançamentos recorrentes e parcelamentos.",
+    tagline: {
+      en: "Personal finance app that tracks accounts and installments and forecasts the balance for a selected period.",
+      pt: "App de finanças pessoais que controla contas e parcelas e projeta o saldo de um período escolhido.",
     },
+    decisions: [
+      {
+        text: {
+          en: "While testing installments, I noticed that splitting R$100 into three equal rounded payments left one cent unaccounted for. The last installment now absorbs the difference, so the three amounts are R$33.33, R$33.33 and R$33.34.",
+          pt: "Ao testar o parcelamento de R$ 100 em três vezes, percebi que faltava um centavo no total. A última parcela passou a receber a diferença. Os valores ficam em R$ 33,33, R$ 33,33 e R$ 33,34.",
+        },
+        source: {
+          label: { en: "Installment rule in the requirements", pt: "Regra de parcelamento nos requisitos" },
+          href: "https://github.com/rafaeldoria/financial-manager/blob/main/REQUIREMENTS.md#schedule-setup-and-change-acceptance-scenarios",
+        },
+      },
+      {
+        text: {
+          en: "The app retries failed reads. If a save times out, it asks the user to check the transaction history before trying again.",
+          pt: "O app repete leituras que falham. Se não houver confirmação de um lançamento, orienta o usuário a conferir o histórico antes de tentar de novo.",
+        },
+        source: {
+          label: { en: "Reliability notes for v1.1.0", pt: "Notas de confiabilidade da v1.1.0" },
+          href: "https://github.com/rafaeldoria/financial-manager/blob/main/docs/releases/v1.1.0.md#reliability",
+        },
+      },
+    ],
     stack: ["PHP", "Laravel", "React", "JavaScript", "PostgreSQL", "Tailwind CSS", "Docker", "Fly.io", "Vercel"],
     architecture: {
       summary: {
@@ -47,20 +73,20 @@ export const projects: Project[] = [
     },
     features: [
       {
-        en: "Queries scoped to the signed-in user, with ownership checks on every account, entry and category",
-        pt: "Consultas restritas ao usuário autenticado, com verificação de propriedade em cada conta, lançamento e categoria",
-      },
-      {
         en: "Concurrency tests that run against a real PostgreSQL database",
         pt: "Testes de concorrência executados em um banco PostgreSQL real",
       },
       {
-        en: "CI with PHPUnit, Pint and Larastan before each deploy",
-        pt: "CI com PHPUnit, Pint e Larastan antes de cada deploy",
+        en: "Automated CI/CD, with PHPUnit, Pint and Larastan before each deploy",
+        pt: "CI/CD automatizado, com PHPUnit, Pint e Larastan antes de cada deploy",
       },
       {
-        en: "AI agent harness versioned with the docs: shared instructions and reviewer agents for Claude Code and Codex",
-        pt: "Harness de agentes de IA versionado com a documentação: instruções compartilhadas e agentes revisores para Claude Code e Codex",
+        en: "Versioned agent harness that works the same with Claude Code or Codex",
+        pt: "Harness de agentes versionado, que funciona igual com Claude Code ou Codex",
+      },
+      {
+        en: "Code review on GitHub with Codex, and my own review and approval of every change",
+        pt: "Code review no GitHub com Codex, além da minha revisão e aprovação de cada mudança",
       },
     ],
     links: [
@@ -73,17 +99,20 @@ export const projects: Project[] = [
   {
     slug: "url-shortener",
     name: "URL Shortener",
-    tagline: { en: "Short links with serverless redirects", pt: "Links curtos com redirecionamento serverless" },
-    description: {
-      en: "Registered users create, edit and track short links. Redirects run on a serverless function, separate from the API.",
-      pt: "Usuários cadastrados criam, editam e acompanham links curtos. Os redirecionamentos rodam em uma função serverless, separada da API.",
+    tagline: {
+      en: "Short links with click counts and serverless redirects.",
+      pt: "Links curtos com contagem de cliques e redirecionamento serverless.",
     },
-    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "AWS Lambda", "React", "Tailwind CSS", "Jest"],
-    architecture: {
-      summary: {
-        en: "An Express API organized by module handles accounts and links. A separate AWS Lambda function resolves each short code, counts the click and redirects.",
-        pt: "Uma API Express organizada por módulos cuida das contas e dos links. Uma função AWS Lambda separada localiza cada código curto, conta o clique e redireciona.",
+    decisions: [
+      {
+        text: {
+          en: "The Express API manages links. A separate AWS Lambda function, behind API Gateway, resolves each short code, counts the click and redirects the visitor.",
+          pt: "A API Express gerencia os links. Uma função AWS Lambda separada, atrás do API Gateway, resolve o código, registra o clique e redireciona o visitante.",
+        },
       },
+    ],
+    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "AWS Lambda", "API Gateway", "React", "Tailwind CSS", "Jest"],
+    architecture: {
       flows: [
         {
           label: { en: "Manage links", pt: "Gerenciar links" },
@@ -109,8 +138,8 @@ export const projects: Project[] = [
         pt: "Autenticação JWT com verificação de e-mail",
       },
       {
-        en: "Email queue stored in MongoDB, with locking, retries and exponential backoff",
-        pt: "Fila de e-mails no MongoDB, com bloqueio, novas tentativas e backoff exponencial",
+        en: "Email queue in MongoDB, with locking and retries spaced by exponential backoff",
+        pt: "Fila de e-mails no MongoDB, com bloqueio e tentativas espaçadas por backoff exponencial",
       },
       {
         en: "Destination checks that reject private and local network addresses",
@@ -130,11 +159,18 @@ export const projects: Project[] = [
   {
     slug: "invite-app",
     name: "Invite App",
-    tagline: { en: "Event invitations and RSVPs, in production", pt: "Convites e confirmações de presença, em produção" },
-    description: {
-      en: "Organizers create events, share invitation links and follow the guest list. Guests reply without creating an account.",
-      pt: "Organizadores criam eventos, compartilham links de convite e acompanham a lista de convidados. Os convidados respondem sem criar conta.",
+    tagline: {
+      en: "Event invitations that guests can answer without creating an account.",
+      pt: "Convites para eventos que os convidados respondem sem criar conta.",
     },
+    decisions: [
+      {
+        text: {
+          en: "Guests can update an RSVP without an account. The app stores a hash of the response token and uses a database transaction and row lock when saving a reply.",
+          pt: "Convidados podem alterar a confirmação sem criar conta. O app guarda o hash do token de resposta e usa uma transação com bloqueio de linha ao salvar a alteração.",
+        },
+      },
+    ],
     stack: ["PHP", "Laravel", "Inertia.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS", "Docker", "Railway"],
     architecture: {
       summary: {
@@ -153,14 +189,6 @@ export const projects: Project[] = [
       ],
     },
     features: [
-      {
-        en: "RSVP links with hashed response tokens, so guests can update a reply without an account",
-        pt: "Links de confirmação com tokens de resposta em hash, para que o convidado altere a resposta sem ter conta",
-      },
-      {
-        en: "Row locks and transactions around each RSVP",
-        pt: "Bloqueio de linha e transação em cada confirmação de presença",
-      },
       {
         en: "English and Brazilian Portuguese interface",
         pt: "Interface em inglês e português do Brasil",

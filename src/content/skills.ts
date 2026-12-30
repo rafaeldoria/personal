@@ -14,7 +14,7 @@ export type Skill = {
   contexts?: SkillContext[];
 };
 
-export type SkillGroup = { title: Translated; skills: Skill[] };
+export type SkillGroup = { title: Translated; description?: Translated; skills: Skill[] };
 
 const work: SkillContext[] = ["professional"];
 const personal: SkillContext[] = ["personal"];
@@ -22,18 +22,18 @@ const both: SkillContext[] = ["professional", "personal"];
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: { en: "Programming Languages", pt: "Linguagens de programação" },
+    title: { en: "Programming languages", pt: "Linguagens de programação" },
     skills: [
       { name: "PHP", contexts: both },
-      { name: "JavaScript", contexts: both },
       { name: "SQL", contexts: both },
+      { name: "JavaScript", contexts: both },
       { name: "C#", contexts: both },
       { name: "TypeScript", contexts: personal },
       { name: "Python", contexts: personal },
     ],
   },
   {
-    title: { en: "Frameworks & Runtimes", pt: "Frameworks e runtimes" },
+    title: { en: "Frameworks & runtimes", pt: "Frameworks e runtimes" },
     skills: [
       { name: "Laravel", contexts: both },
       { name: "Yii2", contexts: work },
@@ -48,23 +48,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "Cloud & Infrastructure", pt: "Cloud e infraestrutura" },
-    skills: [
-      { name: "AWS", contexts: both },
-      { name: "AWS SQS", contexts: work },
-      { name: "AWS Lambda", contexts: personal },
-      { name: "AWS SNS", contexts: work },
-      { name: "Docker", contexts: both },
-      { name: "Linux", contexts: work },
-      { name: "DigitalOcean", contexts: personal },
-      { name: "Railway", contexts: personal },
-      { name: "GitHub Actions", contexts: personal },
-      { name: "Fly.io", contexts: personal },
-      { name: "Vercel", contexts: personal },
-    ],
-  },
-  {
-    title: { en: "Databases & Storage", pt: "Bancos de dados e armazenamento" },
+    title: { en: "Databases & storage", pt: "Bancos de dados e armazenamento" },
     skills: [
       { name: "PostgreSQL", contexts: both },
       { name: "MySQL", contexts: work },
@@ -76,7 +60,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "Architecture & Engineering", pt: "Arquitetura e engenharia" },
+    title: { en: "Architecture & engineering", pt: "Arquitetura e engenharia" },
     skills: [
       { name: { en: "Distributed Systems", pt: "Sistemas Distribuídos" }, contexts: work },
       { name: { en: "Event-Driven Architecture", pt: "Arquitetura Orientada a Eventos" }, contexts: work },
@@ -100,7 +84,26 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "AI Engineering", pt: "Engenharia de IA" },
+    title: { en: "Cloud & infrastructure", pt: "Cloud e infraestrutura" },
+    skills: [
+      { name: "AWS", contexts: both },
+      { name: "AWS Lambda", contexts: personal },
+      { name: "AWS API Gateway", contexts: personal },
+      { name: "Docker", contexts: both },
+      { name: "Linux", contexts: work },
+      { name: "DigitalOcean", contexts: personal },
+      { name: "Railway", contexts: personal },
+      { name: "GitHub Actions", contexts: personal },
+      { name: "Fly.io", contexts: personal },
+      { name: "Vercel", contexts: personal },
+    ],
+  },
+  {
+    title: { en: "AI-assisted development", pt: "Desenvolvimento com IA" },
+    description: {
+      en: "I use agents to plan changes, run tests and review code.",
+      pt: "Uso agentes para planejar mudanças, executar testes e revisar código.",
+    },
     skills: [
       { name: "Claude Code", contexts: both },
       { name: "OpenAI Codex", contexts: both },
@@ -121,7 +124,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "Currently Learning", pt: "Aprendendo agora" },
+    title: { en: "Currently learning", pt: "Aprendendo agora" },
     skills: [{ name: "Go", contexts: ["learning"] }],
   },
 ];

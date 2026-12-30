@@ -29,7 +29,7 @@ export async function Contact() {
             {t(ui.contactAfter)}
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex shrink-0 flex-wrap gap-3">
           <ButtonLink href={links.linkedin} variant="primary">
             <LinkedInIcon />
             LinkedIn

@@ -22,21 +22,21 @@ export default async function HomePage() {
       <section className="grid items-center gap-12 pt-14 pb-24 sm:pt-20 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div className="enter">
           <p className="text-brand-soft">
-            {t(site.title)}, {t(site.specialty)}
+            {site.name} · {t(site.location)} ({site.timeZone})
           </p>
           <h1 className="mt-4 text-[2.5rem] leading-[1.08] font-semibold sm:text-6xl">
-            {t(home.headline)}
+            {t(site.title)}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t(home.intro)}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/projects" variant="primary">
-              {t(ui.seeProjects)}
+            <ButtonLink href="/about#experience" variant="primary">
+              {t(ui.viewExperience)}
             </ButtonLink>
-            <ButtonLink href="/about">{t(ui.seeAbout)}</ButtonLink>
+            <ButtonLink href="/projects">{t(ui.seeProjects)}</ButtonLink>
           </div>
         </div>
 
-        <figure className="enter relative w-full max-w-80 overflow-hidden rounded-3xl border border-line md:max-w-none md:justify-self-end [--enter-delay:120ms]">
+        <div className="enter w-full max-w-80 overflow-hidden rounded-3xl border border-line md:max-w-none md:justify-self-end [--enter-delay:120ms]">
           <Image
             src={portrait}
             alt={`${t(ui.portraitOf)} ${site.name}`}
@@ -44,19 +44,23 @@ export default async function HomePage() {
             sizes="(max-width: 768px) 320px, 384px"
             className="aspect-4/5 w-full object-cover"
           />
-          <figcaption className="absolute inset-x-0 bottom-0 border-t border-line bg-page/70 px-5 py-4 backdrop-blur-md">
-            <span className="block font-display text-lg font-semibold">{site.name}</span>
-            <span className="block text-sm text-muted">{t(site.location)}</span>
-          </figcaption>
-        </figure>
+        </div>
       </section>
 
       <section aria-labelledby="focus" className="py-12">
-        <SectionHeading id="focus" title={ui.focusTitle} link={{ label: ui.allSkills, href: "/skills" }} />
+        <SectionHeading id="focus" title={ui.focusTitle} />
         <dl className="border-t border-line">
-          {home.focus.map(({ title, text }) => (
-            <div key={title.en} className="grid gap-2 border-b border-line py-6 md:grid-cols-[1fr_2fr] md:gap-8">
-              <dt className="font-display text-xl font-semibold">{t(title)}</dt>
+          {home.focus.map(({ title, topic, text, href: path }) => (
+            <div key={t(title)} className="grid gap-2 border-b border-line py-6 md:grid-cols-[1fr_2fr] md:gap-8">
+              <dt>
+                <Link
+                  href={href(path)}
+                  className="font-display text-xl font-semibold underline decoration-transparent underline-offset-4 transition-colors hover:decoration-brand-soft"
+                >
+                  {t(title)}
+                </Link>
+                {topic && <span className="block text-sm text-brand-soft">{t(topic)}</span>}
+              </dt>
               <dd className="leading-relaxed text-muted">{t(text)}</dd>
             </div>
           ))}
@@ -95,13 +99,10 @@ export default async function HomePage() {
               }`}
             >
               <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-2xl font-semibold">{project.name}</h3>
-                  <p className="mt-1 text-sm text-brand-soft">{t(project.tagline)}</p>
-                </div>
+                <h3 className="text-2xl font-semibold">{project.name}</h3>
                 <ArrowIcon className="mt-2 size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1" />
               </div>
-              <p className="mt-4 max-w-2xl leading-relaxed text-muted">{t(project.description)}</p>
+              <p className="mt-4 max-w-2xl leading-relaxed text-muted">{t(project.tagline)}</p>
               {index === 0 && (
                 <div className="mt-8">
                   <ArchitectureFlow flow={project.architecture.flows[0]} />

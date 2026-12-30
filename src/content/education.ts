@@ -40,8 +40,8 @@ export const latestLearning: LearningAchievement = {
   institution: "Claude Academy",
   date: { en: "December 2026", pt: "dezembro de 2026" },
   description: {
-    en: "How large language models work and where they fail: next-token prediction, knowledge, working memory and steerability. The course covers which answers to check, how to give a model the right context, and how to diagnose and fix a bad answer.",
-    pt: "Como os grandes modelos de linguagem funcionam e onde falham: previsão do próximo token, conhecimento, memória de trabalho e capacidade de seguir instruções. O curso mostra quais respostas conferir, como dar o contexto certo a um modelo e como diagnosticar e corrigir uma resposta ruim.",
+    en: "I studied how context shapes model responses and how to spot answers that need verification.",
+    pt: "Estudei como o contexto influencia as respostas dos modelos e como identificar o que precisa ser verificado.",
   },
   certificateUrl: "https://academy.claude.com/verify/e64bf92d3bf396b3d1a5bb4fad3ca24c",
 };

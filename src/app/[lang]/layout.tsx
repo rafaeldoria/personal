@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: `${site.name} | ${t(site.title)}`,
+      default: t(site.homeTitle),
       template: `%s | ${site.name}`,
     },
     description: t(site.description),

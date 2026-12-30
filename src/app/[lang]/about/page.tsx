@@ -25,8 +25,8 @@ export default async function AboutPage() {
       <section aria-labelledby="experience" className="pb-20">
         <SectionHeading id="experience" title={ui.experienceTitle} />
         <ol>
-          {experience.map(({ company, summary, roles, technologies }) => (
-            <li key={company} className="grid gap-6 border-t border-line py-10 md:grid-cols-[1fr_2.2fr] md:gap-12">
+          {experience.map(({ slug, company, summary, roles, technologies }) => (
+            <li key={slug} id={slug} className="grid gap-6 border-t border-line py-10 md:grid-cols-[1fr_2.2fr] md:gap-12">
               <div>
                 <h3 className="text-2xl font-semibold">{company}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t(summary)}</p>

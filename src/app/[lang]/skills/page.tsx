@@ -35,9 +35,12 @@ export default async function SkillsPage() {
       </PageIntro>
 
       <div className="border-t border-line">
-        {skillGroups.map(({ title, skills }) => (
+        {skillGroups.map(({ title, description, skills }) => (
           <section key={title.en} className="grid gap-4 border-b border-line py-8 md:grid-cols-[1fr_2.2fr] md:gap-12">
-            <h2 className="text-xl font-semibold">{t(title)}</h2>
+            <div>
+              <h2 className="text-xl font-semibold">{t(title)}</h2>
+              {description && <p className="mt-2 text-sm leading-relaxed text-muted">{t(description)}</p>}
+            </div>
             <ul className="flex flex-wrap gap-2">
               {skills.map(({ name, contexts = [] }) => (
                 <li
